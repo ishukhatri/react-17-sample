@@ -10,7 +10,7 @@
  * HOCs are a classic React pattern. In React 17, they work the same as before.
  * The modern alternative is custom hooks, but HOCs are still widely used.
  */
-import { Component, useRef, useEffect, forwardRef } from 'react';
+import { Component, useRef, useEffect } from 'react';
 import { ThemeContext } from '../../contexts/ThemeContext';
 
 /**
@@ -21,7 +21,12 @@ export function withLogger(WrappedComponent, componentName) {
   const displayName = componentName || WrappedComponent.displayName || WrappedComponent.name || 'Component';
 
   // Use forwardRef so refs work through the HOC
-  const WithLogger = forwardRef(function WithLogger(props, ref) {
+  const WithLogger = function WithLogger(
+    {
+      ref,
+      ...props
+    }
+  ) {
     const renderCount = useRef(0);
     renderCount.current += 1;
 
@@ -37,7 +42,7 @@ export function withLogger(WrappedComponent, componentName) {
     });
 
     return <WrappedComponent {...props} ref={ref} />;
-  });
+  };
 
   // Set displayName for React DevTools
   WithLogger.displayName = `withLogger(${displayName})`;

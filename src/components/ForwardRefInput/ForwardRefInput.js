@@ -9,12 +9,17 @@
  * Use case: parent component needs to imperatively control a complex child
  * (focus, scroll, validate, etc.) without lifting all state
  */
-import { forwardRef, useImperativeHandle, useRef, useState, useCallback } from 'react';
+import { useImperativeHandle, useRef, useState, useCallback } from 'react';
 
 // forwardRef wraps a component so it can receive a ref from its parent
-const SmartInput = forwardRef(function SmartInput(
-  { label, placeholder, type = 'text', validate },
-  ref // ref forwarded from parent
+const SmartInput = function SmartInput(
+  {
+    ref,
+    label,
+    placeholder,
+    type = 'text',
+    validate
+  }
 ) {
   const inputRef = useRef(null);
   const [value, setValue] = useState('');
@@ -93,7 +98,7 @@ const SmartInput = forwardRef(function SmartInput(
       )}
     </div>
   );
-});
+};
 
 // Parent component demonstrating forwardRef usage
 function ForwardRefDemo() {

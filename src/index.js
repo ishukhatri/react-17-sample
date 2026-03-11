@@ -1,3 +1,4 @@
+import { createRoot } from "react-dom/client";
 /**
  * React 17 Entry Point
  *
@@ -18,21 +19,18 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
-// React 17: Legacy render API - will be deprecated in React 18
-// React 18 equivalent: const root = createRoot(document.getElementById('root')); root.render(<App />)
-ReactDOM.render(
-  <React.StrictMode>
-    {/*
-      React.StrictMode in React 17:
-      - Detects unexpected side effects (double-invokes certain functions in dev)
-      - Warns about deprecated lifecycle methods
-      - Warns about legacy string ref API usage
-      - Warns about legacy context API usage
-      - Does NOT double-invoke effects (this changes in React 18!)
-    */}
-    <App />
-  </React.StrictMode>,
-  document.getElementById('root')
-);
+const root = createRoot(document.getElementById('root'));
+
+root.render(<React.StrictMode>
+  {/*
+    React.StrictMode in React 17:
+    - Detects unexpected side effects (double-invokes certain functions in dev)
+    - Warns about deprecated lifecycle methods
+    - Warns about legacy string ref API usage
+    - Warns about legacy context API usage
+    - Does NOT double-invoke effects (this changes in React 18!)
+  */}
+  <App />
+</React.StrictMode>);
 
 reportWebVitals(console.log);
