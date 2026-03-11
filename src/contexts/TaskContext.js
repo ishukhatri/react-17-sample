@@ -68,11 +68,11 @@ export function TaskProvider({ children }) {
   const [tasks, dispatch] = useReducer(taskReducer, initialTasks);
 
   return (
-    <TaskContext.Provider value={tasks}>
-      <TaskDispatchContext.Provider value={dispatch}>
+    (<TaskContext value={tasks}>
+      <TaskDispatchContext value={dispatch}>
         {children}
-      </TaskDispatchContext.Provider>
-    </TaskContext.Provider>
+      </TaskDispatchContext>
+    </TaskContext>)
   );
 }
 
