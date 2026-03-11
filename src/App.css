@@ -1,0 +1,23 @@
+.App {
+  min-height: 100vh;
+}
+
+.App main {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+/* Code styling */
+code {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}

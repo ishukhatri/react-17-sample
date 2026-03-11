@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="React 17 comprehensive features demo for upgrade testing"
+    />
+    <title>React 17 Features Demo</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <!--
+      React 17 uses ReactDOM.render() which attaches events to #root
+      Unlike React 18's createRoot() API
+      This is the legacy rendering mode
+    -->
+    <div id="root"></div>
+    <!--
+      React 17 Change: Events are now attached to the root DOM container (#root)
+      instead of the document. This enables better interoperability with
+      non-React code and makes it safer to embed React trees.
+    -->
+    <div id="modal-root"></div>
+  </body>
+</html>
